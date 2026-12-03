@@ -1,17 +1,23 @@
 # Manual alternative to `codex mcp add` + /experimental + /statusline.
 # Merge into ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
+#
+# Windows paths go in single quotes: TOML treats "..." as a basic string where
+# "\p" is an invalid escape and "\t" becomes a tab, which breaks the whole file.
 
 [features]
 tui_extensions_statusline = true   # "Custom status line" in /experimental
 
 [mcp_servers.codex-statusline]
-command = "python"
-args = ["-u", "C:\path\to\statusline.py"]   # Linux/macOS: "python3", "/path/to/statusline.py"
+command = "python"   # on Windows prefer the full path to python.exe (see README)
+args = ["-u", 'C:\path\to\statusline.py']
+# Linux/macOS:
+# command = "python3"
+# args = ["-u", "/path/to/statusline.py"]
 
 # Optional: track repos here instead of editing REPOS in statusline.py
 # (";"-separated on Windows, ":"-separated on Linux/macOS).
 # [mcp_servers.codex-statusline.env]
-# CODEX_STATUSLINE_REPOS = "C:\path\to\repo-one;C:\path\to\repo-two"
+# CODEX_STATUSLINE_REPOS = 'C:\path\to\repo-one;C:\path\to\repo-two'
 
 [tui]
 status_line_provider = { server = "codex-statusline", tool = "statusline" }

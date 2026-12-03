@@ -232,9 +232,12 @@ def render(state, repo_labels, now=None):
         line.extend(rate_limit_part("wk", weekly, now))
 
     line = [part for part in line if part != ""]
-    rows = [{"type": "text", "children": [label]} for label in repo_labels]
-    rows.append({"type": "text", "children": line})
-    return {"type": "col", "props": {"gap": 0}, "children": rows}
+    # Codex only accepts text, link, row, bold, italic and underline elements.
+    # An unknown type such as "col" makes it reject the tree (failure=Read(Tree))
+    # and stop polling, so lay everything out in one wrapping row.
+    items = [{"type": "text", "props": {"color": "status-branch"}, "children": [label]} for label in repo_labels]
+    items.append({"type": "text", "children": line})
+    return {"type": "row", "props": {"gap": 1, "wrap": "wrap"}, "children": items}
 
 
 # --- MCP plumbing ---
